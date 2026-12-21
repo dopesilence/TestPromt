@@ -245,7 +245,105 @@
   footer nav a { color: var(--cream); font-size: 14px; }
   footer nav a:hover { color: var(--latte); border-bottom-color: var(--latte); }
 
+  /* ---------- Модальное окно блюда: 3D-сцена варки ---------- */
+  .modal {
+    position: fixed; inset: 0; z-index: 100;
+    display: grid; place-items: center; padding: 18px;
+    visibility: hidden; opacity: 0;
+    transition: opacity .35s, visibility .35s;
+  }
+  .modal.open { visibility: visible; opacity: 1; }
+  .modal-backdrop { position: absolute; inset: 0; background: rgba(43, 29, 20, .55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .modal-panel {
+    position: relative; width: min(920px, 100%);
+    max-height: min(88vh, 780px);
+    display: grid; grid-template-columns: 360px 1fr;
+    background: var(--paper); border: 1px solid var(--line); border-radius: 26px;
+    box-shadow: 0 40px 90px -30px rgba(43, 29, 20, .6);
+    overflow: hidden;
+    transform: translateY(34px) scale(.97);
+    transition: transform .35s cubic-bezier(.2,.7,.3,1.1);
+  }
+  .modal.open .modal-panel { transform: none; }
+  .modal-close {
+    position: absolute; top: 14px; right: 14px; z-index: 6;
+    width: 40px; height: 40px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--milk); color: var(--espresso);
+    font-size: 22px; line-height: 1; cursor: pointer;
+    transition: background .25s, transform .25s;
+  }
+  .modal-close:hover { background: var(--cream); transform: rotate(90deg); }
+  .brew-side {
+    position: relative; display: flex; flex-direction: column;
+    background: linear-gradient(165deg, var(--milk), var(--cream));
+    border-right: 1px solid var(--line);
+  }
+  .brew-stage {
+    flex: 1; display: grid; place-items: center;
+    perspective: 900px; min-height: 300px;
+    cursor: grab; touch-action: none; overflow: hidden;
+  }
+  .brew-stage:active { cursor: grabbing; }
+  .brew-rig {
+    position: relative; width: 300px; height: 320px;
+    transform-style: preserve-3d; will-change: transform;
+  }
+  .brew-rig > * { position: absolute; inset: 0; transform-style: preserve-3d; }
+  .brew-rig svg { width: 100%; height: 100%; }
+  .brew-steam-b { transform: translateZ(-38px); opacity: 0; transition: opacity .8s; }
+  .brew-source  { transform: translateZ(26px); }
+  .brew-cup     { transform: translateZ(6px); }
+  .brew-steam-f { transform: translateZ(44px); opacity: 0; transition: opacity .8s; }
+  .brew-steam-b.show, .brew-steam-f.show { opacity: .9; }
+  .steam {
+    fill: none; stroke: var(--cream); stroke-width: 6; stroke-linecap: round;
+    stroke-dasharray: 34 52; animation: steamdash 2.6s linear infinite;
+  }
+  @keyframes steamdash { to { stroke-dashoffset: -86; } }
+  .brew-status { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--caramel); text-align: center; }
+  .brew-caption { font-family: var(--serif); font-size: 26px; color: var(--coffee); text-align: center; padding: 2px 16px 6px; min-height: 1.5em; }
+  .brew-hint { font-size: 11px; color: var(--caramel); text-align: center; opacity: .7; padding-bottom: 14px; }
+  .cell > .card { cursor: pointer; }
+
+  .item-info { padding: 34px 34px 44px; overflow-y: auto; max-height: inherit; }
+  .item-title {
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(40px, 6vw, 58px); color: var(--dark);
+    line-height: 1.1; margin: 2px 0 14px; min-height: 1.2em;
+  }
+  .item-desc { font-size: 16px; color: var(--espresso); margin-bottom: 26px; }
+  .how { font-family: var(--serif); font-weight: 400; font-size: 30px; color: var(--coffee); margin-bottom: 14px; }
+  .steps { list-style: none; counter-reset: st; margin-bottom: 8px; }
+  .steps li {
+    counter-increment: st; position: relative;
+    padding: 12px 16px 12px 52px; border-radius: 14px;
+    border: 1px solid transparent; margin-bottom: 8px;
+    transition: background .4s, border-color .4s, opacity .4s;
+    opacity: .45;
+  }
+  .steps li::before {
+    content: counter(st); position: absolute; left: 14px; top: 13px;
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--cream); color: var(--coffee);
+    font-size: 13px; font-weight: 700;
+    display: grid; place-items: center;
+  }
+  .steps li b { display: block; font-size: 16px; color: var(--dark); font-weight: 700; }
+  .steps li span { font-size: 14px; opacity: .85; }
+  .steps li.active { opacity: 1; background: var(--milk); border-color: var(--line); }
+  .steps li.active::before { background: var(--espresso); color: var(--paper); }
+  .steps li.done { opacity: .8; }
+  .steps li.done::before { background: var(--latte); color: var(--dark); }
+  @media (max-width: 760px) {
+    .modal-panel { grid-template-columns: 1fr; max-height: 94vh; overflow-y: auto; }
+    .brew-side { min-height: 330px; border-right: 0; border-bottom: 1px solid var(--line); }
+    .item-info { overflow: visible; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
+    .brew-rig { transform: none !important; }
+    .steam { animation: none; }
+    .modal, .modal-panel { transition: none; }
     html { scroll-behavior: auto; }
     .hero-cta, .scroll-hint { opacity: 1; transform: none; transition: none; }
     .c { opacity: 1 !important; transform: none !important; transition: none !important; }
@@ -395,13 +493,86 @@
   <span>© 2026 Кофейня «Зерно». Сделано с любовью к кофе.</span>
   <nav><a href="#about">О нас</a><a href="#menu">Меню</a><a href="#contacts">Контакты</a></nav>
 </footer>
+<!-- ============ МОДАЛЬНОЕ ОКНО БЛЮДА ============ -->
+<div class="modal" id="itemModal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel">
+    <button class="modal-close" data-close aria-label="Закрыть">×</button>
+    <div class="brew-side">
+      <div class="brew-stage" id="brewStage">
+        <div class="brew-rig" id="brewRig">
+          <div class="brew-steam-b" id="steamB"><svg viewBox="0 0 300 320" fill="none" aria-hidden="true">
+            <path class="steam" d="M118 150 q-10 -22 4 -40 q14 -18 4 -40"/>
+            <path class="steam" d="M150 140 q-10 -24 4 -44 q14 -20 4 -42"/>
+            <path class="steam" d="M182 150 q-10 -22 4 -40 q14 -18 4 -40"/>
+          </svg></div>
+          <div class="brew-source"><svg viewBox="0 0 300 320" fill="none" aria-hidden="true">
+            <g id="gEsp">
+              <rect x="100" y="36" width="100" height="24" rx="9" fill="#4E3626"/>
+              <rect x="196" y="43" width="48" height="10" rx="5" fill="#4E3626"/>
+              <path d="M126 60 l7 22 h10 l-5 -22 z" fill="#4E3626"/>
+              <path d="M174 60 l5 22 h10 l-7 -22 z" fill="#4E3626"/>
+              <line id="espS1" x1="139" y1="86" x2="139" y2="188" stroke="#4E3626" stroke-width="5" stroke-linecap="round"/>
+              <line id="espS2" x1="169" y1="86" x2="169" y2="188" stroke="#4E3626" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <g id="gMilk">
+              <path d="M206 30 l40 12 -9 42 -40 -12 z" fill="#C7A17A"/>
+              <path d="M244 40 q22 4 18 24" stroke="#C7A17A" stroke-width="8" fill="none" stroke-linecap="round"/>
+              <line id="milkS" x1="196" y1="76" x2="160" y2="188" stroke="#E7DACB" stroke-width="7" stroke-linecap="round"/>
+            </g>
+            <g id="gBrew">
+              <path d="M62 40 h46 l7 20 h-60 z" fill="#4E3626"/>
+              <path d="M104 52 q34 8 44 40 l-10 5 q-12 -26 -40 -32 z" fill="#4E3626"/>
+              <line id="brewS" x1="146" y1="94" x2="150" y2="188" stroke="#A97C50" stroke-width="6" stroke-linecap="round"/>
+            </g>
+            <g id="gDessert">
+              <rect x="208" y="28" width="28" height="46" rx="9" fill="#4E3626"/>
+              <path d="M216 74 l6 0 0 12 -6 0 z" fill="#4E3626"/>
+              <path id="drizS" d="M158 96 q10 14 0 28 q-10 14 0 28 q10 14 0 28" stroke="#A97C50" stroke-width="7" fill="none" stroke-linecap="round"/>
+            </g>
+          </svg></div>
+          <div class="brew-cup"><svg viewBox="0 0 300 320" fill="none" aria-hidden="true">
+            <defs><clipPath id="cupClip"><path d="M94 196 L206 196 L196 284 Q150 300 104 284 Z"/></clipPath></defs>
+            <ellipse cx="150" cy="298" rx="106" ry="15" fill="#E7DACB"/>
+            <ellipse cx="150" cy="298" rx="66" ry="9" fill="#F1E9DE"/>
+            <g id="cupG">
+              <path d="M216 212 q36 6 31 36 q-5 26 -38 22" stroke="#E7DACB" stroke-width="11" fill="none" stroke-linecap="round"/>
+              <path d="M88 192 L212 192 L200 286 Q150 302 100 286 Z" fill="#F1E9DE" stroke="#C7A17A" stroke-opacity=".5" stroke-width="2"/>
+              <g clip-path="url(#cupClip)">
+                <g id="liqG">
+                  <rect x="88" y="198" width="124" height="106" id="liqRect" fill="#7A5230"/>
+                  <ellipse id="surfE" cx="150" cy="199" rx="58" ry="9" fill="#F1E9DE"/>
+                </g>
+              </g>
+              <ellipse cx="150" cy="192" rx="62" ry="11" fill="#FAF6F0" stroke="#C7A17A" stroke-opacity=".5" stroke-width="2"/>
+            </g>
+          </svg></div>
+          <div class="brew-steam-f" id="steamF"><svg viewBox="0 0 300 320" fill="none" aria-hidden="true">
+            <path class="steam" d="M134 128 q-8 -18 2 -34 q10 -16 2 -34"/>
+            <path class="steam" d="M166 128 q-8 -18 2 -34 q10 -16 2 -34"/>
+          </svg></div>
+        </div>
+      </div>
+      <div class="brew-status" id="brewStatus">варим</div>
+      <div class="brew-caption" id="brewCaption"></div>
+      <div class="brew-hint">потяните сцену, чтобы повращать · листайте рецепт</div>
+    </div>
+    <div class="item-info" id="itemInfo">
+      <div class="sec-kicker">меню · как это сделано</div>
+      <h2 class="item-title" id="itemTitle"></h2>
+      <p class="item-desc" id="itemDesc"></p>
+      <h3 class="how">Как мы это готовим</h3>
+      <ol class="steps" id="itemSteps"></ol>
+    </div>
+  </div>
+</div>
 
 <script>
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- 1. Печать текста: символы появляются по очереди ---------- */
-  const SPEEDS = { '.hero-kicker': 45, '.hero-title': 140, '.hero-sub': 20, '.sec-title': 55, '.sec-kicker': 45, '.card p': 9, '.price': 60 };
+  const SPEEDS = { '.hero-kicker': 45, '.hero-title': 140, '.hero-sub': 20, '.sec-title': 55, '.sec-kicker': 45, '.card p': 9, '.price': 60, '.item-title': 70, '.item-desc': 12 };
   const speedOf = el => { for (const k in SPEEDS) if (el.matches(k)) return SPEEDS[k]; return 16; };
   const wrap = el => {
     const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
@@ -420,7 +591,7 @@
     const cs = el._cs, sp = speedOf(el);
     if (reduced || !cs.length) { cs.forEach(c => c.classList.add('on')); return done(); }
     const caret = document.createElement('span'); caret.className = 'caret';
-    const useCaret = el.matches('.hero-title, .hero-sub, .sec-title');
+    const useCaret = el.matches('.hero-title, .hero-sub, .sec-title, #itemTitle');
     let i = 0, acc = 0, last = performance.now();
     const step = t => {
       acc += t - last; last = t;
@@ -505,6 +676,271 @@
       });
     });
   }
+/* ---------- 5. Карточка → модальное окно: 3D-сцена варки, синхронная со скроллом ---------- */
+  const ITEMS = {
+    'Эспрессо': { kind: 'espresso', cup: .8, liquid: '#4E3626', surf: '#A97C50',
+      desc: 'Классический шот из свежего помола: плотное тело, орехово-шоколадный профиль и живая ореховая crema.',
+      steps: [['Помол и дозировка', '18 г зерна, помол как мелкая морская соль'],
+        ['Темперовка', 'Равномерно прессуем таблетку, без перекоса'],
+        ['Экстракция', '25–27 секунд, 40 мл готового напитка'],
+        ['Подача', 'Подаём сразу, пока crema живая']] },
+    'Американо': { kind: 'espresso', cup: 1, liquid: '#7A5230', surf: '#A97C50',
+      desc: 'Двойной эспрессо с горячей водой — мягкий, длинный, без горчинки.',
+      steps: [['Эспрессо-база', 'Готовим двойной шот, 40 мл'],
+        ['Вода', 'Нагреваем до 90–92°, не кипяток'],
+        ['Смешивание', 'Добавляем 160 мл воды в чашку'],
+        ['Подача', 'Подаём чёрным — молоко по желанию']] },
+    'Капучино': { kind: 'milk', cup: 1, liquid: '#C7A17A', surf: '#F1E9DE',
+      desc: 'Плотная молочная пенка поверх эспрессо — можно на растительном молоке.',
+      steps: [['Эспрессо', 'Двойной шот в прогретую чашку'],
+        ['Молоко', 'Паром взбиваем до плотной глянцевой пены'],
+        ['Заливка', 'Выливаем молоко в центр чашки'],
+        ['Финиш', 'Толщина пены — 1,5 см, без крупных пузырей']] },
+    'Латте': { kind: 'milk', cup: 1.06, liquid: '#C7A17A', surf: '#F1E9DE',
+      desc: 'Мягкий и молочный, 350 мл — любимый вариант «на бегу».',
+      steps: [['Эспрессо', 'Одна порция в высокую чашку'],
+        ['Молоко', 'Нагреваем до 60–65°, без перегрева'],
+        ['Пена', 'Тонкий слой микропены, около 1 см'],
+        ['Заливка', 'Льём тонкой струёй, сохраняя слои']] },
+    'Раф': { kind: 'milk', cup: 1.02, liquid: '#E7DACB', surf: '#FAF6F0',
+      desc: 'Сливки, ваниль и эспрессо, взбитые до шёлка.',
+      steps: [['Сливки', '11% сливки и ванильный сахар — в питчер'],
+        ['Нагрев', 'Паром до 62°, пену не поднимаем'],
+        ['Эспрессо', 'Добавляем шот прямо в сливки'],
+        ['Взбивание', 'Вспениваем питчером до шёлковой текстуры']] },
+    'Флэт уайт': { kind: 'milk', cup: .92, liquid: '#A97C50', surf: '#E7DACB',
+      desc: 'Двойной ристретто и микропенка — для тех, кто любит вкус кофе.',
+      steps: [['Ристретто', 'Двойной, 30 мл — яркая основа'],
+        ['Молоко', 'Микропенка всего 0,5 см'],
+        ['Заливка', 'Аккуратно в центр, 200 мл'],
+        ['Подача', 'Без какао и сахара — чистый вкус']] },
+    'Моккачино': { kind: 'milk', cup: 1.06, liquid: '#4E3626', surf: '#E7DACB',
+      desc: 'Эспрессо, молоко и тёмный шоколад — десерт в чашке.',
+      steps: [['Шоколад', 'Растапливаем тёмный шоколад на дне чашки'],
+        ['Эспрессо', 'Добавляем шот и перемешиваем'],
+        ['Молоко', 'Вливаем горячее молоко с пеной'],
+        ['Финиш', 'Шапка пены и тёртый шоколад сверху']] },
+    'Фильтр-кофе': { kind: 'brew', cup: 1, liquid: '#7A5230', surf: '#A97C50',
+      desc: 'Альтернатива недели. Спросите бариста, что в воронке.',
+      steps: [['Помол', 'Крупнее эспрессо, под воронку'],
+        ['Блуминг', '30 секунд с горячей водой — зерно «дышит»'],
+        ['Заливка', 'Вливаем по спирали, 2,5 минуты'],
+        ['Подача', 'Чистый вкус, без молока']] },
+    'Чай чёрный': { kind: 'brew', cup: 1, liquid: '#A97C50', surf: '#C7A17A',
+      desc: 'Листовой ассам, заваренный в прогретом чайнике.',
+      steps: [['Чайник', 'Прогреваем кипятком'],
+        ['Засыпка', '4 г листа на 400 мл'],
+        ['Вода', '95°, первой проливкой ополаскиваем лист'],
+        ['Настаивание', '4 минуты — и разливаем']] },
+    'Матча-латте': { kind: 'brew', cup: 1, liquid: '#C7A17A', surf: '#F1E9DE',
+      desc: 'Церемониальная матча на тёплом молоке.',
+      steps: [['Просеивание', '2 г матча через сито в боул'],
+        ['Вода', '80° — не кипяток'],
+        ['Взбивание', 'Венчиком движением «W» до тонкой пены'],
+        ['Молоко', 'Доливаем тёплое молоко']] },
+    'Какао': { kind: 'brew', cup: 1, liquid: '#7A5230', surf: '#E7DACB',
+      desc: 'Настоящий тёртый шоколад и молоко.',
+      steps: [['Шоколад', 'Тёртый шоколад — в чашку'],
+        ['Молоко', 'Нагреваем, не доводя до кипения'],
+        ['Смешивание', 'Венчиком до полной гладкости'],
+        ['Подача', 'Сливочная пена сверху']] },
+    'Горячий шоколад': { kind: 'brew', cup: 1, liquid: '#4E3626', surf: '#A97C50',
+      desc: 'Густой, почти как десерт.',
+      steps: [['Шоколад', '70% какао, рубим крупно'],
+        ['Сливки', 'Томим со сливками на малом огне'],
+        ['Помешивание', 'До загустения, 4–5 минут'],
+        ['Подача', 'Подаём горячим, 250 мл']] },
+    'Глинтвейн безалкогольный': { kind: 'brew', cup: 1, liquid: '#A97C50', surf: '#E7DACB',
+      desc: 'Вишнёвый сок со специями и апельсином.',
+      steps: [['Основа', 'Вишнёвый сок и пряности'],
+        ['Апельсин', 'Крупный ломтик в чашку'],
+        ['Нагрев', 'До 70°, не кипятим'],
+        ['Настаивание', '5 минут под крышкой']] },
+    'Пончик': { kind: 'dessert', cup: 1, liquid: '#A97C50', surf: '#E7DACB',
+      desc: 'Глазированный, начинка дня. Привозят каждое утро.',
+      steps: [['Тесто', 'Дрожжевое, подъём 1,5 часа'],
+        ['Обжарка', '180° до золотистого кольца'],
+        ['Глазурь', 'Тёплая шоколадная глазурь'],
+        ['Начинка', 'Наполняем кремом дня']] },
+    'Макарун': { kind: 'dessert', cup: 1, liquid: '#E7DACB', surf: '#C7A17A',
+      desc: 'Миндальная классика, вкус уточняйте у бариста.',
+      steps: [['Меренга', 'Белки и миндальная мука'],
+        ['Отсадка', 'Кружки и 30 минут сушки'],
+        ['Печь', '150°, 14 минут — та самая «юбочка»'],
+        ['Сборка', 'Крем-ганаш между половинками']] },
+    'Вупи-пай': { kind: 'dessert', cup: 1, liquid: '#4E3626', surf: '#F1E9DE',
+      desc: 'Шоколадные коржи и зефирная начинка.',
+      steps: [['Коржи', 'Шоколадные, тонкие'],
+        ['Начинка', 'Взбиваем зефирный крем'],
+        ['Сборка', 'Пара коржей и много начинки'],
+        ['Финиш', 'Обсыпка какао']] },
+    'Торт «Сникерс»': { kind: 'dessert', cup: 1, liquid: '#A97C50', surf: '#4E3626',
+      desc: 'Карамель, нуга, арахис — большой кусок.',
+      steps: [['Карамель', 'Варим солёную карамель'],
+        ['Нуга', 'Арахис в нуговом слое'],
+        ['Коржи', 'Шоколадные, с пропиткой'],
+        ['Глазурь', 'Заливаем тёмным шоколадом']] },
+    'Сэндвич': { kind: 'dessert', cup: 1, liquid: '#A97C50', surf: '#E7DACB',
+      desc: 'Курица, чеддер и горчичный соус на чиабатте. Согреем.',
+      steps: [['Чиабатта', 'Разрезаем и подсушиваем'],
+        ['Сборка', 'Курица, чеддер, соус'],
+        ['Гриль', 'Прессуем до хрустящей корочки'],
+        ['Подача', 'Подаём горячим']] }
+  };
+
+  const modal = document.getElementById('itemModal');
+  const brewStage = document.getElementById('brewStage');
+  const brewRig = document.getElementById('brewRig');
+  const infoEl = document.getElementById('itemInfo');
+  const elTitle = document.getElementById('itemTitle');
+  const elDesc = document.getElementById('itemDesc');
+  const elSteps = document.getElementById('itemSteps');
+  const elCap = document.getElementById('brewCaption');
+  const elStatus = document.getElementById('brewStatus');
+  const elLiq = document.getElementById('liqG');
+  const elSurf = document.getElementById('surfE');
+  const elRect = document.getElementById('liqRect');
+  const elCup = document.getElementById('cupG');
+  const steamB = document.getElementById('steamB');
+  const steamF = document.getElementById('steamF');
+  const srcGroups = { espresso: 'gEsp', milk: 'gMilk', brew: 'gBrew', dessert: 'gDessert' };
+  const STREAMS = { espresso: ['espS1', 'espS2'], milk: ['milkS'], brew: ['brewS'], dessert: ['drizS'] };
+
+  let mRaf = 0, pT = 0, pL = 0, dragY = 0, dragX = 0, curItem = null, curStreams = [], curLens = [];
+
+  function openItem(card) {
+    const name = card.querySelector('h3').textContent;
+    const d = ITEMS[name];
+    if (!d) return;
+    curItem = d; pT = 0; pL = 0; dragY = 0; dragX = 0;
+
+    elCup.setAttribute('transform', `translate(150 250) scale(${d.cup}) translate(-150 -250)`);
+    elRect.setAttribute('fill', d.liquid);
+    elSurf.setAttribute('fill', d.surf);
+    for (const g of Object.values(srcGroups)) document.getElementById(g).style.display = 'none';
+    document.getElementById(srcGroups[d.kind]).style.display = '';
+    curStreams = STREAMS[d.kind].map(id => document.getElementById(id));
+    curLens = [];
+    curStreams.forEach(ln => {
+      const len = Math.ceil(ln.getTotalLength()) + 10;
+      curLens.push(len);
+      ln.style.strokeDasharray = `${len}`;
+      ln.style.strokeDashoffset = `${len}`;
+    });
+
+    elTitle.textContent = name;
+    elDesc.textContent = d.desc;
+    elSteps.innerHTML = '';
+    for (const [t, sub] of d.steps) {
+      const li = document.createElement('li');
+      li.innerHTML = `<b>${t}</b><span>${sub}</span>`;
+      elSteps.appendChild(li);
+    }
+    steamB.classList.remove('show'); steamF.classList.remove('show');
+    elStatus.textContent = d.kind === 'dessert' ? 'собираем' : 'варим';
+    elCap.textContent = '';
+
+    delete elTitle._cs; delete elDesc._cs;
+    elTitle._cs = wrap(elTitle);
+    elDesc._cs = wrap(elDesc);
+
+    infoEl.scrollTop = 0;
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    modal.querySelector('.modal-close').focus({ preventScroll: true });
+    applyFrame(0);
+    typeIn(elTitle).then(() => typeIn(elDesc));
+    if (!mRaf) mRaf = requestAnimationFrame(loop);
+  }
+
+  function closeItem() {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (mRaf) { cancelAnimationFrame(mRaf); mRaf = 0; }
+  }
+
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+  function applyFrame(t) {
+    const d = curItem;
+    if (!d) return;
+    const brewP = clamp((pL - .2) / .55, 0, 1);          // 0…1 — доля варки/сборки
+    const phaseDone = pL >= .995;
+
+    elLiq.setAttribute('transform', `translate(0 ${(110 * (1 - brewP)).toFixed(1)})`);
+    curStreams.forEach((ln, i) => {
+      ln.style.strokeDashoffset = `${curLens[i] * (1 - brewP)}`;
+    });
+    steamB.classList.toggle('show', phaseDone);
+    steamF.classList.toggle('show', phaseDone);
+    if (phaseDone && elStatus.textContent !== 'готово') elStatus.textContent = 'готово';
+
+    const steps = [...elSteps.children];
+    const idx = clamp(Math.floor(pT * steps.length), 0, steps.length - 1);
+    steps.forEach((li, i) => {
+      li.classList.toggle('active', i === idx && !phaseDone);
+      li.classList.toggle('done', i < idx || phaseDone);
+    });
+    if (steps[idx]) elCap.textContent = steps[idx].querySelector('b').textContent;
+
+    if (!reduced) {
+      const rotY = -14 + Math.sin(t / 1400) * 9 + pL * 160 + dragY;
+      const rotX = 8 + Math.sin(t / 1900) * 3 + dragX;
+      brewRig.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+    }
+  }
+
+  function loop(t) {
+    pL += (pT - pL) * .08;
+    if (Math.abs(pT - pL) < .001) pL = pT;
+    applyFrame(t);
+    mRaf = requestAnimationFrame(loop);
+  }
+
+  const modalPanel = modal.querySelector('.modal-panel');
+  const scrollSrc = () => infoEl.scrollHeight > infoEl.clientHeight + 2 ? infoEl : modalPanel;
+  const onInfoScroll = () => {
+    const src = scrollSrc();
+    const sh = src.scrollHeight - src.clientHeight;
+    pT = sh > 0 ? clamp(src.scrollTop / sh, 0, 1) : 1;
+    if (reduced) pL = pT;
+  };
+  infoEl.addEventListener('scroll', onInfoScroll, { passive: true });
+  modalPanel.addEventListener('scroll', onInfoScroll, { passive: true });
+
+  /* вращение сцены мышью/пальцем */
+  if (!reduced) {
+    let dragging = false, lx = 0, ly = 0;
+    brewStage.addEventListener('pointerdown', e => {
+      dragging = true; lx = e.clientX; ly = e.clientY;
+      brewStage.setPointerCapture(e.pointerId);
+    });
+    brewStage.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      dragY = clamp(dragY + (e.clientX - lx) * .3, -55, 55);
+      dragX = clamp(dragX + (e.clientY - ly) * .15, -16, 16);
+      lx = e.clientX; ly = e.clientY;
+    });
+    addEventListener('pointerup', () => { dragging = false; });
+  }
+
+  /* карточки → открытие */
+  document.querySelectorAll('.cell > .card').forEach(card => {
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('aria-haspopup', 'dialog');
+    card.setAttribute('aria-label', card.querySelector('h3').textContent + ' — подробнее');
+    card.addEventListener('click', () => openItem(card));
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openItem(card); }
+    });
+  });
+
+  modal.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', closeItem));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeItem(); });
+
 })();
 </script>
 </body>
