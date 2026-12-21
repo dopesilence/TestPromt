@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Кофейня «Зерно» — кофе, десерты, минимализм</title>
 <meta name="description" content="Кофейня «Зерно» — свежий кофе, десерты и завтраки. Минимализм, тёплые кофейные тона.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
     --paper:    #FAF6F0;  /* белый фон */
@@ -17,8 +20,8 @@
     --dark:     #2B1D14;  /* тёмный шоколад */
     --line:     rgba(78, 54, 38, .14);
     --shadow:   0 18px 40px -18px rgba(43, 29, 20, .35);
-    --serif: Georgia, 'Times New Roman', serif;
-    --sans: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+    --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    --sans: 'Manrope', 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -147,14 +150,15 @@
     margin-bottom: 28px; line-height: 1.15;
   }
 
-  /* появление блоков с 3D-наклоном при скролле */
+  /* появление блоков при КАЖДОМ скролле: вниз — снизу (rv-down), вверх — сверху (rv-up) */
   .reveal {
     opacity: 0;
-    transform: perspective(1000px) rotateX(14deg) translateY(46px);
     transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.25,1);
     will-change: transform, opacity;
   }
-  .reveal.in { opacity: 1; transform: perspective(1000px) rotateX(0) translateY(0); }
+  .reveal.rv-down { transform: perspective(1000px) rotateX(14deg) translateY(46px); }
+  .reveal.rv-up   { transform: perspective(1000px) rotateX(-14deg) translateY(-46px); }
+  .reveal.in { opacity: 1; transform: perspective(1000px) rotateX(0deg) translateY(0); }
 
   /* ---------- О нас ---------- */
   .about-grid {
@@ -178,7 +182,8 @@
     min-height: 340px; display: grid; place-items: center;
     box-shadow: var(--shadow); transform-style: preserve-3d;
   }
-  .cup-scene svg { width: 58%; height: auto; transform: translateZ(50px); }
+  .cup-float { width: 58%; transform: translateZ(50px); transform-style: preserve-3d; }
+  .cup-float svg { width: 100%; height: auto; display: block; }
 
   /* ---------- Меню ---------- */
   .menu-sec { background: var(--milk); border-block: 1px solid var(--line); }
@@ -194,6 +199,7 @@
   }
   .card {
     position: relative;
+    display: flex;
     background: var(--paper); border: 1px solid var(--line); border-radius: 18px;
     padding: 24px 22px 20px;
     transform-style: preserve-3d;
@@ -202,14 +208,16 @@
     will-change: transform;
   }
   .card:hover { box-shadow: var(--shadow); border-color: var(--latte); }
-  .card-inner { transform: translateZ(28px); transform-style: preserve-3d; }
-  .card h3 { font-family: var(--serif); font-weight: 400; font-size: 21px; color: var(--dark); margin-bottom: 6px; }
-  .card p { font-size: 14px; color: var(--espresso); opacity: .8; min-height: 42px; }
-  .price {
-    margin-top: 14px; font-size: 20px; color: var(--coffee);
-    display: inline-block; transform: translateZ(40px);
+  .card-inner {
+    flex: 1; display: flex; flex-direction: column;
+    transform: translateZ(28px); transform-style: preserve-3d;
   }
-  .price::first-letter { font-family: var(--serif); }
+  .card h3 { font-family: var(--serif); font-weight: 400; font-size: 21px; color: var(--dark); margin-bottom: 6px; padding-right: 48px; }
+  .card p { font-size: 14px; color: var(--espresso); opacity: .8; }
+  .price {
+    margin-top: auto; padding-top: 16px; font-size: 20px; color: var(--coffee);
+    transform: translateZ(40px);
+  }
   .tag {
     position: absolute; top: 14px; right: 14px;
     font-size: 10px; letter-spacing: .15em; text-transform: uppercase;
@@ -248,7 +256,7 @@
     html { scroll-behavior: auto; }
     .hero-title .ch { animation-duration: .01s; animation-delay: 0s; }
     .hero-sub, .hero-cta, .scroll-hint { animation-duration: .01s; animation-delay: 0s; }
-    .reveal { transition: none; transform: none; opacity: 1; }
+    .reveal, .reveal.rv-down, .reveal.rv-up { transition: none; transform: none; opacity: 1; }
     .card { transform: none !important; }
     .scroll-hint::after { animation: none; }
   }
@@ -308,16 +316,18 @@
             <div class="stat"><b>100%</b><span>свежая обжарка</span></div>
           </div>
         </div>
-        <div class="cup-scene reveal" id="cupScene" data-depth="14">
-          <svg viewBox="0 0 200 170" fill="none" aria-hidden="true">
-            <path d="M30 40 h120 v52 a60 60 0 0 1 -60 60 h0 a60 60 0 0 1 -60 -60 z" fill="#4E3626"/>
-            <path d="M30 40 h120 v14 h-120 z" fill="#2B1D14"/>
-            <path d="M150 52 h18 a22 22 0 0 1 0 44 h-14" stroke="#4E3626" stroke-width="10" fill="none" stroke-linecap="round"/>
-            <ellipse cx="90" cy="46" rx="52" ry="9" fill="#C7A17A"/>
-            <path d="M70 96 q20 -14 40 0 q-8 16 -20 16 q-12 0 -20 -16 z" fill="#FAF6F0" opacity=".85"/>
-            <path d="M84 84 c0 -8 10 -10 8 -20 M98 86 c0 -7 9 -9 7 -18" stroke="#FAF6F0" stroke-width="4" stroke-linecap="round" opacity=".5"/>
-            <ellipse cx="100" cy="158" rx="66" ry="8" fill="#C7A17A" opacity=".35"/>
-          </svg>
+        <div class="cup-scene reveal" id="cupScene">
+          <div class="cup-float" data-depth="14">
+            <svg viewBox="0 0 200 170" fill="none" aria-hidden="true">
+              <path d="M30 40 h120 v52 a60 60 0 0 1 -60 60 h0 a60 60 0 0 1 -60 -60 z" fill="#4E3626"/>
+              <path d="M30 40 h120 v14 h-120 z" fill="#2B1D14"/>
+              <path d="M150 52 h18 a22 22 0 0 1 0 44 h-14" stroke="#4E3626" stroke-width="10" fill="none" stroke-linecap="round"/>
+              <ellipse cx="90" cy="46" rx="52" ry="9" fill="#C7A17A"/>
+              <path d="M70 96 q20 -14 40 0 q-8 16 -20 16 q-12 0 -20 -16 z" fill="#FAF6F0" opacity=".85"/>
+              <path d="M84 84 c0 -8 10 -10 8 -20 M98 86 c0 -7 9 -9 7 -18" stroke="#FAF6F0" stroke-width="4" stroke-linecap="round" opacity=".5"/>
+              <ellipse cx="100" cy="158" rx="66" ry="8" fill="#C7A17A" opacity=".35"/>
+            </svg>
+          </div>
         </div>
       </div>
     </div>
@@ -410,7 +420,7 @@
   });
 
   /* ---------- 2. Параллакс «зёрен» и чашки в 3D ---------- */
-  const layers = [...document.querySelectorAll('.bean, .cup-scene')];
+  const layers = [...document.querySelectorAll('.bean, .cup-float')];
   if (!reduced) {
     const hero = document.querySelector('.hero');
     hero.addEventListener('pointermove', e => {
@@ -428,14 +438,27 @@
     });
   }
 
-  /* ---------- 3. Появление секций с 3D-наклоном при скролле ---------- */
+  /* ---------- 3. Появление при каждом скролле: вниз — снизу вверх, вверх — сверху вниз ---------- */
+  const reveals = [...document.querySelectorAll('.reveal')];
+  let lastY = window.scrollY;
+  addEventListener('scroll', () => { lastY = window.scrollY; }, { passive: true });
   const io = new IntersectionObserver(entries => {
+    const dirClass = window.scrollY >= lastY ? 'rv-down' : 'rv-up';
+    lastY = window.scrollY;
     for (const en of entries) {
-      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      const el = en.target;
+      if (en.isIntersecting) {
+        el.classList.remove('rv-down', 'rv-up');
+        el.classList.add(dirClass);
+        void el.offsetWidth;          // фиксируем стартовую позицию до включения анимации
+        el.classList.add('in');
+      } else {
+        el.classList.remove('in');    // блок ушёл с экрана — анимация переиграется при следующем появлении
+      }
     }
-  }, { threshold: .15, rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('.reveal').forEach((el, i) => {
-    el.style.transitionDelay = `${(i % 4) * 70}ms`;   // лёгкая «ступенька» внутри сетки
+  }, { threshold: .12 });
+  reveals.forEach((el, i) => {
+    el.style.transitionDelay = `${(i % 4) * 60}ms`;   // лёгкая «ступенька» внутри сетки
     io.observe(el);
   });
 
