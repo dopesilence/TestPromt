@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кофейня «Зерно» — кофе, десерты, минимализм</title>
+<meta name="description" content="Кофейня «Зерно» — свежий кофе, десерты и завтраки. Минимализм, тёплые кофейные тона.">
+<style>
+  :root {
+    --paper:    #FAF6F0;  /* белый фон */
+    --milk:     #F1E9DE;  /* молочный */
+    --cream:    #E7DACB;  /* сливки */
+    --latte:    #C7A17A;  /* латте */
+    --caramel:  #A97C50;  /* карамель */
+    --coffee:   #7A5230;  /* кофе */
+    --espresso: #4E3626;  /* эспрессо */
+    --dark:     #2B1D14;  /* тёмный шоколад */
+    --line:     rgba(78, 54, 38, .14);
+    --shadow:   0 18px 40px -18px rgba(43, 29, 20, .35);
+    --serif: Georgia, 'Times New Roman', serif;
+    --sans: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--espresso);
+    font-family: var(--sans);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--latte); color: var(--dark); }
+
+  /* ---------- Шапка ---------- */
+  header {
+    position: fixed; inset: 0 0 auto 0; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px clamp(16px, 5vw, 56px);
+    background: rgba(250, 246, 240, .82);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--serif); font-size: 20px; letter-spacing: .04em;
+    color: var(--dark); text-decoration: none;
+  }
+  .logo svg { width: 26px; height: 26px; }
+  nav { display: flex; gap: clamp(12px, 3vw, 34px); }
+  nav a {
+    color: var(--espresso); text-decoration: none; font-size: 14px;
+    letter-spacing: .12em; text-transform: uppercase;
+    padding-bottom: 3px; border-bottom: 1px solid transparent;
+    transition: border-color .25s, color .25s;
+  }
+  nav a:hover { color: var(--coffee); border-bottom-color: var(--latte); }
+  @media (max-width: 640px) { nav a { letter-spacing: .06em; font-size: 12px; } }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative; min-height: 100svh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 110px 20px 60px;
+    perspective: 1100px;
+    background:
+      radial-gradient(120% 90% at 50% 0%, var(--milk) 0%, var(--paper) 55%);
+    overflow: hidden;
+  }
+  .hero-kicker {
+    font-size: 13px; letter-spacing: .5em; text-transform: uppercase;
+    color: var(--caramel); margin-bottom: 22px; transform: translateZ(40px);
+  }
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(64px, 16vw, 170px);
+    font-weight: 400; line-height: 1; color: var(--dark);
+    display: flex; transform-style: preserve-3d;
+  }
+  .hero-title .ch {
+    display: inline-block; transform-origin: 50% 100%;
+    transform: rotateX(-95deg) translateY(.35em);
+    opacity: 0; animation: charIn .9s cubic-bezier(.2,.75,.25,1) forwards;
+    animation-delay: calc(var(--i) * 90ms + 150ms);
+  }
+  @keyframes charIn {
+    to { transform: rotateX(0) translateY(0); opacity: 1; }
+  }
+  .hero-sub {
+    margin-top: 26px; max-width: 480px; color: var(--espresso);
+    font-size: clamp(15px, 2.2vw, 18px); opacity: 0;
+    animation: fadeUp 1s ease .9s forwards;
+  }
+  .hero-cta {
+    margin-top: 40px; display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+    opacity: 0; animation: fadeUp 1s ease 1.15s forwards;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .btn {
+    display: inline-block; padding: 14px 34px; text-decoration: none;
+    font-size: 13px; letter-spacing: .18em; text-transform: uppercase;
+    border-radius: 999px; transition: transform .3s, box-shadow .3s, background .3s, color .3s;
+    will-change: transform;
+  }
+  .btn-solid { background: var(--espresso); color: var(--paper); box-shadow: var(--shadow); }
+  .btn-solid:hover { background: var(--dark); transform: translateY(-3px) scale(1.02); }
+  .btn-ghost { border: 1px solid var(--caramel); color: var(--coffee); }
+  .btn-ghost:hover { background: var(--milk); transform: translateY(-3px); }
+
+  /* «парящие» зёрна на фоне hero — глубина */
+  .bean {
+    position: absolute; width: 90px; opacity: .5; pointer-events: none;
+    will-change: transform; transform-style: preserve-3d;
+  }
+  .bean svg { width: 100%; height: auto; }
+  .bean-1 { top: 14%; left: 8%;  width: 110px; }
+  .bean-2 { top: 18%; right: 9%; width: 80px; opacity: .35; }
+  .bean-3 { bottom: 16%; left: 16%; width: 66px; opacity: .3; }
+  .bean-4 { bottom: 20%; right: 13%; width: 96px; opacity: .42; }
+
+  .scroll-hint {
+    position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%);
+    font-size: 11px; letter-spacing: .4em; text-transform: uppercase; color: var(--caramel);
+    opacity: 0; animation: fadeUp 1s ease 1.6s forwards;
+  }
+  .scroll-hint::after {
+    content: ''; display: block; width: 1px; height: 34px; margin: 10px auto 0;
+    background: linear-gradient(var(--caramel), transparent);
+    animation: drip 1.8s ease-in-out infinite;
+  }
+  @keyframes drip { 0%,100% { transform: scaleY(.4); opacity: .4; } 50% { transform: scaleY(1); opacity: 1; } }
+
+  /* ---------- Секции ---------- */
+  section { padding: clamp(70px, 10vw, 120px) clamp(20px, 6vw, 64px); }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .sec-kicker {
+    font-size: 12px; letter-spacing: .45em; text-transform: uppercase;
+    color: var(--caramel); margin-bottom: 14px;
+  }
+  .sec-title {
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(34px, 5.5vw, 54px); color: var(--dark);
+    margin-bottom: 28px; line-height: 1.15;
+  }
+
+  /* появление блоков с 3D-наклоном при скролле */
+  .reveal {
+    opacity: 0;
+    transform: perspective(1000px) rotateX(14deg) translateY(46px);
+    transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.25,1);
+    will-change: transform, opacity;
+  }
+  .reveal.in { opacity: 1; transform: perspective(1000px) rotateX(0) translateY(0); }
+
+  /* ---------- О нас ---------- */
+  .about-grid {
+    display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(28px, 5vw, 64px);
+    align-items: start;
+  }
+  @media (max-width: 760px) { .about-grid { grid-template-columns: 1fr; } }
+  .about-text p { margin-bottom: 16px; font-size: 17px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 30px; }
+  .stat {
+    background: var(--milk); border-radius: 16px; padding: 20px 16px; text-align: center;
+    border: 1px solid var(--line);
+  }
+  .stat b { display: block; font-family: var(--serif); font-size: 30px; font-weight: 400; color: var(--dark); }
+  .stat span { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--caramel); }
+
+  .cup-scene {
+    position: sticky; top: 110px;
+    background: linear-gradient(160deg, var(--milk), var(--cream));
+    border: 1px solid var(--line); border-radius: 24px;
+    min-height: 340px; display: grid; place-items: center;
+    box-shadow: var(--shadow); transform-style: preserve-3d;
+  }
+  .cup-scene svg { width: 58%; height: auto; transform: translateZ(50px); }
+
+  /* ---------- Меню ---------- */
+  .menu-sec { background: var(--milk); border-block: 1px solid var(--line); }
+  .cat-title {
+    font-family: var(--serif); font-weight: 400; font-size: 26px;
+    color: var(--coffee); margin: 48px 0 20px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .cat-title::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+  .cards {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 18px; perspective: 1000px;
+  }
+  .card {
+    position: relative;
+    background: var(--paper); border: 1px solid var(--line); border-radius: 18px;
+    padding: 24px 22px 20px;
+    transform-style: preserve-3d;
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform .18s ease-out, box-shadow .3s, border-color .3s;
+    will-change: transform;
+  }
+  .card:hover { box-shadow: var(--shadow); border-color: var(--latte); }
+  .card-inner { transform: translateZ(28px); transform-style: preserve-3d; }
+  .card h3 { font-family: var(--serif); font-weight: 400; font-size: 21px; color: var(--dark); margin-bottom: 6px; }
+  .card p { font-size: 14px; color: var(--espresso); opacity: .8; min-height: 42px; }
+  .price {
+    margin-top: 14px; font-size: 20px; color: var(--coffee);
+    display: inline-block; transform: translateZ(40px);
+  }
+  .price::first-letter { font-family: var(--serif); }
+  .tag {
+    position: absolute; top: 14px; right: 14px;
+    font-size: 10px; letter-spacing: .15em; text-transform: uppercase;
+    color: var(--caramel); border: 1px solid var(--latte);
+    padding: 3px 10px; border-radius: 999px; transform: translateZ(35px);
+  }
+
+  /* ---------- Контакты ---------- */
+  .contact-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px; margin-top: 10px;
+  }
+  .contact-card {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 18px;
+    padding: 26px 24px;
+  }
+  .contact-card b {
+    display: block; font-size: 12px; letter-spacing: .3em; text-transform: uppercase;
+    color: var(--caramel); margin-bottom: 10px; font-weight: 600;
+  }
+  .contact-card div { font-size: 17px; color: var(--dark); }
+
+  /* ---------- Футер ---------- */
+  footer {
+    padding: 34px clamp(20px, 6vw, 64px);
+    background: var(--dark); color: var(--milk);
+    display: flex; flex-wrap: wrap; gap: 12px;
+    align-items: center; justify-content: space-between;
+    font-size: 13px; letter-spacing: .08em;
+  }
+  footer .logo { color: var(--milk); }
+  footer nav a { color: var(--cream); font-size: 12px; }
+  footer nav a:hover { color: var(--latte); border-bottom-color: var(--latte); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .hero-title .ch { animation-duration: .01s; animation-delay: 0s; }
+    .hero-sub, .hero-cta, .scroll-hint { animation-duration: .01s; animation-delay: 0s; }
+    .reveal { transition: none; transform: none; opacity: 1; }
+    .card { transform: none !important; }
+    .scroll-hint::after { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#top" aria-label="Зерно — на главную">
+    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <ellipse cx="16" cy="16" rx="13" ry="9" transform="rotate(-28 16 16)" fill="#7A5230"/>
+      <path d="M6.5 20.5 C 13 12, 19 20, 25.5 11.5" stroke="#4E3626" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
+    Зерно
+  </a>
+  <nav>
+    <a href="#about">О нас</a>
+    <a href="#menu">Меню</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="hero">
+    <div class="bean bean-1" data-depth="26"><svg viewBox="0 0 32 32" fill="none"><ellipse cx="16" cy="16" rx="13" ry="9" transform="rotate(-28 16 16)" fill="#C7A17A"/><path d="M6.5 20.5 C 13 12, 19 20, 25.5 11.5" stroke="#FAF6F0" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+    <div class="bean bean-2" data-depth="-34"><svg viewBox="0 0 32 32" fill="none"><ellipse cx="16" cy="16" rx="13" ry="9" transform="rotate(-28 16 16)" fill="#A97C50"/><path d="M6.5 20.5 C 13 12, 19 20, 25.5 11.5" stroke="#FAF6F0" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+    <div class="bean bean-3" data-depth="40"><svg viewBox="0 0 32 32" fill="none"><ellipse cx="16" cy="16" rx="13" ry="9" transform="rotate(-28 16 16)" fill="#C7A17A"/><path d="M6.5 20.5 C 13 12, 19 20, 25.5 11.5" stroke="#FAF6F0" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+    <div class="bean bean-4" data-depth="-22"><svg viewBox="0 0 32 32" fill="none"><ellipse cx="16" cy="16" rx="13" ry="9" transform="rotate(-28 16 16)" fill="#A97C50"/><path d="M6.5 20.5 C 13 12, 19 20, 25.5 11.5" stroke="#FAF6F0" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+
+    <div class="hero-kicker">кофейня · свежая обжарка</div>
+    <h1 class="hero-title" id="heroTitle" aria-label="Зерно">Зерно</h1>
+    <p class="hero-sub">Маленькая кофейня с большим уважением к кофе. Обжариваем сами, варим по стандарту, подаём с молоком или без — как скажете.</p>
+    <div class="hero-cta">
+      <a class="btn btn-solid" href="#menu">Смотреть меню</a>
+      <a class="btn btn-ghost" href="#contacts">Как нас найти</a>
+    </div>
+    <div class="scroll-hint">листайте</div>
+  </section>
+
+  <!-- ============ О НАС ============ -->
+  <section id="about">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="sec-kicker">о нас</div>
+        <h2 class="sec-title">Кофе без лишнего.<br>Только вкус и температура.</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>«Зерно» — кофейня на 20 посадочных мест, где нет ни пёстрых вывесок, ни двадцатистраничного меню. Мы варим девять позиций и делаем каждую до конца хорошо: от эспрессо до рафа с солёной карамелью.</p>
+          <p>Зерно обжариваем на собственной ростерии каждую неделю, молоко берём у локальной фермы, десерты привозят утром из пекарни за два квартала.</p>
+          <p>Внутри — белый свет, дерево, коричневый фетр и запах свежего помола. Приходите с ноутбуком, книгой или без всего.</p>
+          <div class="stats">
+            <div class="stat"><b>9</b><span>сортов кофе</span></div>
+            <div class="stat"><b>7:45</b><span>открытие</span></div>
+            <div class="stat"><b>100%</b><span>свежая обжарка</span></div>
+          </div>
+        </div>
+        <div class="cup-scene reveal" id="cupScene" data-depth="14">
+          <svg viewBox="0 0 200 170" fill="none" aria-hidden="true">
+            <path d="M30 40 h120 v52 a60 60 0 0 1 -60 60 h0 a60 60 0 0 1 -60 -60 z" fill="#4E3626"/>
+            <path d="M30 40 h120 v14 h-120 z" fill="#2B1D14"/>
+            <path d="M150 52 h18 a22 22 0 0 1 0 44 h-14" stroke="#4E3626" stroke-width="10" fill="none" stroke-linecap="round"/>
+            <ellipse cx="90" cy="46" rx="52" ry="9" fill="#C7A17A"/>
+            <path d="M70 96 q20 -14 40 0 q-8 16 -20 16 q-12 0 -20 -16 z" fill="#FAF6F0" opacity=".85"/>
+            <path d="M84 84 c0 -8 10 -10 8 -20 M98 86 c0 -7 9 -9 7 -18" stroke="#FAF6F0" stroke-width="4" stroke-linecap="round" opacity=".5"/>
+            <ellipse cx="100" cy="158" rx="66" ry="8" fill="#C7A17A" opacity=".35"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ МЕНЮ ============ -->
+  <section class="menu-sec" id="menu">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="sec-kicker">меню</div>
+        <h2 class="sec-title">Что мы варим и печём</h2>
+      </div>
+
+      <h3 class="cat-title reveal">Кофе</h3>
+      <div class="cards">
+        <div class="card reveal"><div class="card-inner"><h3>Эспрессо</h3><p>Классический шот, 40 мл. Орехово-шоколадный профиль обжарки.</p><span class="price">130 ₽</span></div></div>
+        <div class="card reveal"><div class="card-inner"><h3>Американо</h3><p>Двойной эспрессо с горячей водой, 200 мл.</p><span class="price">160 ₽</span></div></div>
+        <div class="card reveal"><div class="card-inner"><h3>Капучино</h3><p>Плотная молочная пенка, 200 мл. Можно на растительном молоке.</p><span class="price">200 ₽</span></div></div>
+        <div class="card reveal"><div class="card-inner"><h3>Латте</h3><p>Мягкий и молочный, 350 мл. Любимый вариант «на бегу».</p><span class="price">220 ₽</span></div></div>
+        <div class="card reveal"><div class="card-inner"><span class="tag">хит</span><h3>Раф</h3><p>Сливки, ваниль, эспрессо — взбиваем до шёлка, 300 мл.</p><span class="price">260 ₽</span></div></div>
+        <div class="card reveal"><div class="card-inner"><h3>Флэт уайт</h3><p>Двойной ристретто и микропенка, 200 мл. Для тех, кто любит вкус кофе.</p><span class="price">240 ₽</span></div></div>
+        <div class="card reveal"><div class="card-inner"><h3>Моккачино</h3><p>Эспрессо, молоко и тёмный шоколад, 300 мл.</p><span class="price">290 ₽</span></div></div>
+        <div class="card reveal"><div class="card-inner"><h3>Фильтр-кофе</h3><p>Альтернатива недели. Спросите бариста, что в воронке.</p><span class="price">200 ₽</span></div></div>
+      </div>
+
+      <h3 class="cat-title reveal">Не кофе</h3>
+      <div class="cards">
+        <div class="card reveal"><div class="card-inner"><h3>Чай чёрный</h3><p>Листовой, ассам. Завариваем в чайнике, 400 мл.</p><span class="price">80 ₽</span></div></div>
+        <div class="card reveal"><div class="card-inner"><h3>Матча-латте</h3><p>Церемониальная матча на молоке, 300 мл.</p><span class="price">270 ₽</span></div></div>
+        <div class="card reveal"><div class="card-inner"><h3>Какао</h3><p>Настоящий тёртый шоколад и молоко, 300 мл.</p><span class="price">210 ₽</span></div></div>
+        <div class="card reveal"><div class="card-inner"><h3>Горячий шоколад</h3><p>Густой, почти как десерт. 250 мл.</p><span class="price">290 ₽</span></div></div>
+        <div class="card reveal"><div class="card-inner"><span class="tag">сезон</span><h3>Глинтвейн безалкогольный</h3><p>Вишнёвый сок со специями и апельсином, 400 мл.</p><span class="price">330 ₽</span></div></div>
+      </div>
+
+      <h3 class="cat-title reveal">Десерты</h3>
+      <div class="cards">
+        <div class="card reveal"><div class="card-inner"><h3>Пончик</h3><p>Глазированный, начинка дня. Привозят каждое утро.</p><span class="price">90 ₽</span></div></div>
+        <div class="card reveal"><div class="card-inner"><h3>Макарун</h3><p>Миндальная классика, вкус уточняйте у бариста.</p><span class="price">120 ₽</span></div></div>
+        <div class="card reveal"><div class="card-inner"><h3>Вупи-пай</h3><p>Шоколадные коржи и зефирная начинка.</p><span class="price">220 ₽</span></div></div>
+        <div class="card reveal"><div class="card-inner"><h3>Торт «Сникерс»</h3><p>Карамель, нуга, арахис — большой кусок.</p><span class="price">240 ₽</span></div></div>
+        <div class="card reveal"><div class="card-inner"><h3>Сэндвич</h3><p>Курица, чеддер и горчичный соус на чиабатте. Согреем.</p><span class="price">290 ₽</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ КОНТАКТЫ ============ -->
+  <section id="contacts">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="sec-kicker">контакты</div>
+        <h2 class="sec-title">Загляните на чашку</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card reveal"><b>Адрес</b><div>ул. Кофейная, 12<br>первый этаж, вход с угла</div></div>
+        <div class="contact-card reveal"><b>Часы работы</b><div>пн–пт · 7:45 — 22:00<br>сб–вс · 9:00 — 22:00</div></div>
+        <div class="contact-card reveal"><b>Телефон</b><div>+7 (900) 120-30-40</div></div>
+        <div class="contact-card reveal"><b>Соцсети</b><div>@zerno.coffee</div></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <a class="logo" href="#top">
+    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true" style="width:22px;height:22px">
+      <ellipse cx="16" cy="16" rx="13" ry="9" transform="rotate(-28 16 16)" fill="#C7A17A"/>
+      <path d="M6.5 20.5 C 13 12, 19 20, 25.5 11.5" stroke="#2B1D14" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
+    Зерно
+  </a>
+  <span>© 2026 Кофейня «Зерно». Сделано с любовью к кофе.</span>
+  <nav><a href="#about">О нас</a><a href="#menu">Меню</a><a href="#contacts">Контакты</a></nav>
+</footer>
+
+<script>
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- 1. 3D-заголовок: раскладываем «Зерно» на символы ---------- */
+  const title = document.getElementById('heroTitle');
+  const label = title.textContent;
+  title.textContent = '';
+  [...label].forEach((ch, i) => {
+    const s = document.createElement('span');
+    s.className = 'ch';
+    s.style.setProperty('--i', i);
+    s.textContent = ch;
+    title.appendChild(s);
+  });
+
+  /* ---------- 2. Параллакс «зёрен» и чашки в 3D ---------- */
+  const layers = [...document.querySelectorAll('.bean, .cup-scene')];
+  if (!reduced) {
+    const hero = document.querySelector('.hero');
+    hero.addEventListener('pointermove', e => {
+      const r = hero.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width  - .5;  // -0.5 … 0.5
+      const y = (e.clientY - r.top)  / r.height - .5;
+      for (const el of layers) {
+        const d = parseFloat(el.dataset.depth || '20');
+        el.style.transform =
+          `perspective(900px) translate3d(${(-x * d).toFixed(1)}px, ${(-y * d).toFixed(1)}px, 0) rotateY(${(x * 8).toFixed(2)}deg)`;
+      }
+    }, { passive: true });
+    hero.addEventListener('pointerleave', () => {
+      for (const el of layers) el.style.transform = '';
+    });
+  }
+
+  /* ---------- 3. Появление секций с 3D-наклоном при скролле ---------- */
+  const io = new IntersectionObserver(entries => {
+    for (const en of entries) {
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    }
+  }, { threshold: .15, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = `${(i % 4) * 70}ms`;   // лёгкая «ступенька» внутри сетки
+    io.observe(el);
+  });
+
+  /* ---------- 4. 3D-наклон карточек меню под курсором ---------- */
+  if (!reduced) {
+    const MAX = 10; // максимальный угол, градусы
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('pointermove', e => {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width  - .5;
+        const py = (e.clientY - r.top)  / r.height - .5;
+        card.style.setProperty('--ry', (px *  MAX * 2).toFixed(2) + 'deg');
+        card.style.setProperty('--rx', (-py * MAX * 2).toFixed(2) + 'deg');
+        card.style.transition = 'transform .08s ease-out';   // «липкий» трекинг
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.transition = 'transform .45s cubic-bezier(.2,.7,.3,1.2)';
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
