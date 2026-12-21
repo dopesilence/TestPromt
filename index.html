@@ -211,6 +211,13 @@
   .price {
     font-family: var(--serif); margin-top: auto; padding-top: 16px; font-size: 30px; color: var(--coffee);
   }
+  .more {
+    position: absolute; right: 20px; bottom: 24px;
+    font-size: 12px; font-weight: 700; color: var(--caramel);
+    opacity: .8; transition: opacity .25s, transform .25s;
+  }
+  .cell > .card:hover .more, .cell > .card:focus-visible .more { opacity: 1; transform: translateX(3px); }
+  .menu-hint { font-size: 15px; color: var(--espresso); opacity: .85; margin: -12px 0 4px; }
   .tag {
     position: absolute; top: 14px; right: 14px;
     font-size: 14px;
@@ -430,36 +437,37 @@
       <div class="reveal">
         <div class="sec-kicker">меню</div>
         <h2 class="sec-title">Что мы варим и печём</h2>
+        <p class="menu-hint">Нажмите на любую позицию — покажем, как её готовят: 3D-сцена, где напиток варится по мере чтения рецепта.</p>
       </div>
 
       <h3 class="cat-title reveal">Кофе</h3>
       <div class="cards">
-        <div class="cell reveal"><div class="card"><div class="card-inner"><h3>Эспрессо</h3><p>Классический шот, 40 мл. Орехово-шоколадный профиль обжарки.</p><span class="price">130 ₽</span></div></div></div>
-        <div class="cell reveal"><div class="card"><div class="card-inner"><h3>Американо</h3><p>Двойной эспрессо с горячей водой, 200 мл.</p><span class="price">160 ₽</span></div></div></div>
-        <div class="cell reveal"><div class="card"><div class="card-inner"><h3>Капучино</h3><p>Плотная молочная пенка, 200 мл. Можно на растительном молоке.</p><span class="price">200 ₽</span></div></div></div>
-        <div class="cell reveal"><div class="card"><div class="card-inner"><h3>Латте</h3><p>Мягкий и молочный, 350 мл. Любимый вариант «на бегу».</p><span class="price">220 ₽</span></div></div></div>
-        <div class="cell reveal"><div class="card"><div class="card-inner"><span class="tag">хит</span><h3>Раф</h3><p>Сливки, ваниль, эспрессо — взбиваем до шёлка, 300 мл.</p><span class="price">260 ₽</span></div></div></div>
-        <div class="cell reveal"><div class="card"><div class="card-inner"><h3>Флэт уайт</h3><p>Двойной ристретто и микропенка, 200 мл. Для тех, кто любит вкус кофе.</p><span class="price">240 ₽</span></div></div></div>
-        <div class="cell reveal"><div class="card"><div class="card-inner"><h3>Моккачино</h3><p>Эспрессо, молоко и тёмный шоколад, 300 мл.</p><span class="price">290 ₽</span></div></div></div>
-        <div class="cell reveal"><div class="card"><div class="card-inner"><h3>Фильтр-кофе</h3><p>Альтернатива недели. Спросите бариста, что в воронке.</p><span class="price">200 ₽</span></div></div></div>
+        <div class="cell reveal"><div class="card"><div class="card-inner"><h3>Эспрессо</h3><p>Классический шот, 40 мл. Орехово-шоколадный профиль обжарки.</p><span class="price">130 ₽</span><span class="more">рецепт →</span></div></div></div>
+        <div class="cell reveal"><div class="card"><div class="card-inner"><h3>Американо</h3><p>Двойной эспрессо с горячей водой, 200 мл.</p><span class="price">160 ₽</span><span class="more">рецепт →</span></div></div></div>
+        <div class="cell reveal"><div class="card"><div class="card-inner"><h3>Капучино</h3><p>Плотная молочная пенка, 200 мл. Можно на растительном молоке.</p><span class="price">200 ₽</span><span class="more">рецепт →</span></div></div></div>
+        <div class="cell reveal"><div class="card"><div class="card-inner"><h3>Латте</h3><p>Мягкий и молочный, 350 мл. Любимый вариант «на бегу».</p><span class="price">220 ₽</span><span class="more">рецепт →</span></div></div></div>
+        <div class="cell reveal"><div class="card"><div class="card-inner"><span class="tag">хит</span><h3>Раф</h3><p>Сливки, ваниль, эспрессо — взбиваем до шёлка, 300 мл.</p><span class="price">260 ₽</span><span class="more">рецепт →</span></div></div></div>
+        <div class="cell reveal"><div class="card"><div class="card-inner"><h3>Флэт уайт</h3><p>Двойной ристретто и микропенка, 200 мл. Для тех, кто любит вкус кофе.</p><span class="price">240 ₽</span><span class="more">рецепт →</span></div></div></div>
+        <div class="cell reveal"><div class="card"><div class="card-inner"><h3>Моккачино</h3><p>Эспрессо, молоко и тёмный шоколад, 300 мл.</p><span class="price">290 ₽</span><span class="more">рецепт →</span></div></div></div>
+        <div class="cell reveal"><div class="card"><div class="card-inner"><h3>Фильтр-кофе</h3><p>Альтернатива недели. Спросите бариста, что в воронке.</p><span class="price">200 ₽</span><span class="more">рецепт →</span></div></div></div>
       </div>
 
       <h3 class="cat-title reveal">Не кофе</h3>
       <div class="cards">
-        <div class="cell reveal"><div class="card"><div class="card-inner"><h3>Чай чёрный</h3><p>Листовой, ассам. Завариваем в чайнике, 400 мл.</p><span class="price">80 ₽</span></div></div></div>
-        <div class="cell reveal"><div class="card"><div class="card-inner"><h3>Матча-латте</h3><p>Церемониальная матча на молоке, 300 мл.</p><span class="price">270 ₽</span></div></div></div>
-        <div class="cell reveal"><div class="card"><div class="card-inner"><h3>Какао</h3><p>Настоящий тёртый шоколад и молоко, 300 мл.</p><span class="price">210 ₽</span></div></div></div>
-        <div class="cell reveal"><div class="card"><div class="card-inner"><h3>Горячий шоколад</h3><p>Густой, почти как десерт. 250 мл.</p><span class="price">290 ₽</span></div></div></div>
-        <div class="cell reveal"><div class="card"><div class="card-inner"><span class="tag">сезон</span><h3>Глинтвейн безалкогольный</h3><p>Вишнёвый сок со специями и апельсином, 400 мл.</p><span class="price">330 ₽</span></div></div></div>
+        <div class="cell reveal"><div class="card"><div class="card-inner"><h3>Чай чёрный</h3><p>Листовой, ассам. Завариваем в чайнике, 400 мл.</p><span class="price">80 ₽</span><span class="more">рецепт →</span></div></div></div>
+        <div class="cell reveal"><div class="card"><div class="card-inner"><h3>Матча-латте</h3><p>Церемониальная матча на молоке, 300 мл.</p><span class="price">270 ₽</span><span class="more">рецепт →</span></div></div></div>
+        <div class="cell reveal"><div class="card"><div class="card-inner"><h3>Какао</h3><p>Настоящий тёртый шоколад и молоко, 300 мл.</p><span class="price">210 ₽</span><span class="more">рецепт →</span></div></div></div>
+        <div class="cell reveal"><div class="card"><div class="card-inner"><h3>Горячий шоколад</h3><p>Густой, почти как десерт. 250 мл.</p><span class="price">290 ₽</span><span class="more">рецепт →</span></div></div></div>
+        <div class="cell reveal"><div class="card"><div class="card-inner"><span class="tag">сезон</span><h3>Глинтвейн безалкогольный</h3><p>Вишнёвый сок со специями и апельсином, 400 мл.</p><span class="price">330 ₽</span><span class="more">рецепт →</span></div></div></div>
       </div>
 
       <h3 class="cat-title reveal">Десерты</h3>
       <div class="cards">
-        <div class="cell reveal"><div class="card"><div class="card-inner"><h3>Пончик</h3><p>Глазированный, начинка дня. Привозят каждое утро.</p><span class="price">90 ₽</span></div></div></div>
-        <div class="cell reveal"><div class="card"><div class="card-inner"><h3>Макарун</h3><p>Миндальная классика, вкус уточняйте у бариста.</p><span class="price">120 ₽</span></div></div></div>
-        <div class="cell reveal"><div class="card"><div class="card-inner"><h3>Вупи-пай</h3><p>Шоколадные коржи и зефирная начинка.</p><span class="price">220 ₽</span></div></div></div>
-        <div class="cell reveal"><div class="card"><div class="card-inner"><h3>Торт «Сникерс»</h3><p>Карамель, нуга, арахис — большой кусок.</p><span class="price">240 ₽</span></div></div></div>
-        <div class="cell reveal"><div class="card"><div class="card-inner"><h3>Сэндвич</h3><p>Курица, чеддер и горчичный соус на чиабатте. Согреем.</p><span class="price">290 ₽</span></div></div></div>
+        <div class="cell reveal"><div class="card"><div class="card-inner"><h3>Пончик</h3><p>Глазированный, начинка дня. Привозят каждое утро.</p><span class="price">90 ₽</span><span class="more">рецепт →</span></div></div></div>
+        <div class="cell reveal"><div class="card"><div class="card-inner"><h3>Макарун</h3><p>Миндальная классика, вкус уточняйте у бариста.</p><span class="price">120 ₽</span><span class="more">рецепт →</span></div></div></div>
+        <div class="cell reveal"><div class="card"><div class="card-inner"><h3>Вупи-пай</h3><p>Шоколадные коржи и зефирная начинка.</p><span class="price">220 ₽</span><span class="more">рецепт →</span></div></div></div>
+        <div class="cell reveal"><div class="card"><div class="card-inner"><h3>Торт «Сникерс»</h3><p>Карамель, нуга, арахис — большой кусок.</p><span class="price">240 ₽</span><span class="more">рецепт →</span></div></div></div>
+        <div class="cell reveal"><div class="card"><div class="card-inner"><h3>Сэндвич</h3><p>Курица, чеддер и горчичный соус на чиабатте. Согреем.</p><span class="price">290 ₽</span><span class="more">рецепт →</span></div></div></div>
       </div>
     </div>
   </section>
